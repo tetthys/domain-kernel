@@ -12,10 +12,11 @@ use Throwable;
 abstract class ServiceFailureException extends FailureException
 {
     /**
+     * @param ServiceFailureReason $reason
      * @param array<string, mixed> $context
      */
     public function __construct(
-        public readonly ServiceFailureReason $reason,
+        FailureReason $reason,
         array $context = [],
         ?Throwable $previous = null,
     ) {
